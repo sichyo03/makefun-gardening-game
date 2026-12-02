@@ -1,8 +1,9 @@
 // Sunpetal Garden — the calendar: days, seasons, and what happens overnight.
 // One job: advance time. Growth, moisture, pests, weather and the season festival.
 
-import { DAYS_PER_SEASON, SEASONS, ENERGY_PER_DAY, SEASON_FESTIVAL_BONUS } from './config.js';
+import { COLS, DAYS_PER_SEASON, SEASONS, SEASON_FESTIVAL_BONUS } from './config.js';
 import { CROP_BY_ID, isRipe } from './crops.js';
+import { energyPerDay } from './state.js';
 import { rollWeather, rollPests } from './weather.js';
 
 export function seasonOf(state) {
@@ -50,7 +51,7 @@ export function advanceDay(state) {
   if (pestVictim) notes.push('Aphids moved in overnight — spray them before they eat the growth!');
 
   state.day += 1;
-  state.energy = ENERGY_PER_DAY;
+  state.energy = energyPerDay(state);
 
   let festival = 0;
   if (state.day > DAYS_PER_SEASON) {
@@ -79,6 +80,12 @@ export function advanceDay(state) {
   state.weather = rollWeather(state);
   if (state.weather === 'rain') {
     for (const plot of state.plots) if (plot.tilled) plot.moisture = 2;
+  }
+  // The Sprinkler upgrade waters the top row at dawn, rain or shine: plant
+  // the thirstiest crops up there and the can is free for the other rows.
+  if (state.upgrades.sprinkler) {
+    for (let i = 0; i < COLS; i++) if (state.plots[i].tilled) state.plots[i].moisture = 2;
+    notes.push('Sprinkler watered the top row at dawn.');
   }
 
   state.daySummary = {

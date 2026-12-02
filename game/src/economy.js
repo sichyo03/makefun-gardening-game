@@ -1,8 +1,31 @@
-// Sunpetal Garden — money: buying seeds, selling the harvest, the market board.
+// Sunpetal Garden — money: buying seeds and upgrades, selling the harvest.
 // One job: coins in, coins out. Prices come from crops.js (season-loved pays +50%).
 
+import { ENERGY_PER_DAY, GOLD_HOE_ENERGY, UPGRADES } from './config.js';
 import { CROP_BY_ID, priceToday } from './crops.js';
 import { seasonOf } from './calendar.js';
+import { canCapacity } from './state.js';
+
+// Buy a one-time upgrade. The new can arrives full; the hoe's extra energy
+// is usable today, so the purchase pays off the moment it is made.
+export function buyUpgrade(state, upgradeId) {
+  const upgrade = UPGRADES.find((u) => u.id === upgradeId);
+  if (!upgrade) return false;
+  if (state.upgrades[upgradeId]) {
+    state.message = `${upgrade.name} is already yours.`;
+    return false;
+  }
+  if (state.coins < upgrade.cost) {
+    state.message = `${upgrade.name} costs ${upgrade.cost} coins — sell some produce first.`;
+    return false;
+  }
+  state.coins -= upgrade.cost;
+  state.upgrades[upgradeId] = true;
+  if (upgradeId === 'bigCan') state.canWater = canCapacity(state);
+  if (upgradeId === 'goldHoe') state.energy += GOLD_HOE_ENERGY - ENERGY_PER_DAY;
+  state.message = `${upgrade.name} bought for ${upgrade.cost} coins — ${upgrade.blurb.toLowerCase()}!`;
+  return true;
+}
 
 export function buySeed(state, cropId) {
   const crop = CROP_BY_ID[cropId];

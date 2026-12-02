@@ -29,6 +29,10 @@ with sync_playwright() as p:
     page.mouse.click(400, 360)
     page.keyboard.press("s")
     page.keyboard.press("b")
+    # Click the Big Can upgrade card (panel x=884, cards y=610; centre of card 1).
+    # A fresh garden cannot afford 60 coins yet, so this exercises the guard
+    # message; the owned rendering is covered by the ?shot= scenes.
+    page.mouse.click(946, 636)
     page.wait_for_timeout(300)
     browser.close()
 print("smoke errors:", errors if errors else "none")

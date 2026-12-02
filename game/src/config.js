@@ -36,3 +36,13 @@ export const ENERGY_PER_DAY = 12;
 export const CAN_CAPACITY = 6;
 export const FERT_COST = 4; // coins per fertilized bed; buys one extra growth step tonight
 export const SEASON_FESTIVAL_BONUS = 15; // coins per distinct crop harvested in a season
+
+// One-time upgrades: coins buy permanent help, so selling produce always has
+// a next goal beyond seeds. Each is visible in the panel and in the garden.
+export const BIG_CAN_CAPACITY = 10; // Big Can: 6 -> 10 waterings per fill
+export const GOLD_HOE_ENERGY = 16; // Golden Hoe: 12 -> 16 energy a day
+export const UPGRADES = [
+  { id: 'bigCan', name: 'Big Can', cost: 60, blurb: 'Can holds 10' },
+  { id: 'sprinkler', name: 'Sprinkler', cost: 120, blurb: 'Waters top row daily' },
+  { id: 'goldHoe', name: 'Golden Hoe', cost: 90, blurb: '+4 energy a day' },
+];

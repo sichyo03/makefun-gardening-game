@@ -1,8 +1,18 @@
 // Sunpetal Garden — game state: what a fresh garden looks like on Spring Day 1.
 // One job: build the state object; rules live in garden.js / calendar.js / economy.js.
 
-import { COLS, ROWS, START_COINS, ENERGY_PER_DAY, CAN_CAPACITY } from './config.js';
+import { COLS, ROWS, START_COINS, ENERGY_PER_DAY, CAN_CAPACITY, BIG_CAN_CAPACITY, GOLD_HOE_ENERGY } from './config.js';
 import { makeRng } from './random.js';
+
+// What the watering can holds today (the Big Can upgrade raises it).
+export function canCapacity(state) {
+  return state.upgrades.bigCan ? BIG_CAN_CAPACITY : CAN_CAPACITY;
+}
+
+// Actions the gardener gets each day (the Golden Hoe upgrade raises it).
+export function energyPerDay(state) {
+  return state.upgrades.goldHoe ? GOLD_HOE_ENERGY : ENERGY_PER_DAY;
+}
 
 export function emptyPlot() {
   return {
@@ -28,6 +38,7 @@ export function newGame(seed = 7) {
     tool: 'can',
     pickedSeed: 'radish',
     seeds: { radish: 6, lettuce: 4, carrot: 3, tomato: 2, pumpkin: 1, moonberry: 1 },
+    upgrades: { bigCan: false, sprinkler: false, goldHoe: false }, // bought once, help forever
     harvest: {}, // cropId -> count in the basket, unsold
     harvestedThisSeason: {}, // cropId -> true, for the festival bonus
     totalHarvested: 0,

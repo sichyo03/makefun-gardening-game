@@ -1,9 +1,9 @@
 // Sunpetal Garden — working the beds: till, plant, water, harvest, spray, fertilize.
 // One job: what a click on a plot does, with instant particles and floating text.
 
-import { CAN_CAPACITY, FERT_COST } from './config.js';
+import { FERT_COST } from './config.js';
 import { CROP_BY_ID, isRipe, stageOf } from './crops.js';
-import { emptyPlot } from './state.js';
+import { canCapacity, emptyPlot } from './state.js';
 
 function burst(state, x, y, color, n = 10, speed = 60) {
   for (let i = 0; i < n; i++) {
@@ -149,7 +149,7 @@ export function workPlot(state, plot, cx, cy) {
 }
 
 export function refillCan(state) {
-  state.canWater = CAN_CAPACITY;
+  state.canWater = canCapacity(state);
   state.message = 'Watering can refilled at the well.';
   burst(state, state.gardener.x + 20, state.gardener.y - 10, '#6db7f2', 10, 40);
 }

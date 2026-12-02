@@ -1,4 +1,4 @@
-# Sunpetal Garden — 6 Crops, 4 Seasons, 24 Beds
+# Sunpetal Garden — 6 Crops, 4 Seasons, 24 Beds, 3 Upgrades
 
 [![make.fun · best-gardening-game-20261201-2200](https://make.fun/badge/best-gardening-game-20261201-2200.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
 [![rank](https://make.fun/badge/best-gardening-game-20261201-2200/sichyo03/makefun-gardening-game/rank.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
@@ -25,8 +25,15 @@ watch it climb five visible growth stages — seed, sprout, young, mature, ripe.
 | Pumpkin | 8 days | 14c | 38c | Autumn |
 | Moonberry | 10 days, regrows | 18c | 52c | Winter |
 
+- **Every crop reads at every stage** — radish round leaves, lettuce rosettes,
+  carrot fronds, tomato leaflets with yellow flowers, pumpkin vines with
+  curling tendrils, silvery moonberry sprigs — recognisable long before ripe.
+  Stage pips under each bed count 0–4, and a ripe bed gets a gold ring and a
+  **RIPE!** badge so harvest-ready reads at a glance.
 - **Water and soil carry between days** — moisture is per-bed, weather (sun,
   cloud, rain, drought) changes how fast it dries, and rain waters everything.
+  You can read the soil at a glance: soaked beds darken with a droplet badge,
+  dry beds crack, and rain falls on the garden itself.
 - **The season is a real choice** — a crop in its loved season grows a day
   faster and sells for +50%; unripe crops can wither when winter turns.
 - **Aphids** move in overnight and eat a crop's growth until you spray them.
@@ -34,8 +41,12 @@ watch it climb five visible growth stages — seed, sprout, young, mature, ripe.
   coins to race a crop into its loved season, or save them for seeds.
 - **Energy and the can** — 12 actions a day, 6 waterings per can, refill at
   the well. Sleep to end the day cleanly and watch everything grow.
+- **Three upgrades** give coins a long-term goal: the **Big Can** (60c, holds
+  10), the **Sprinkler** (120c, waters the top row every dawn) and the
+  **Golden Hoe** (90c, +4 energy a day). Click a card in the panel to buy.
 - **The season festival** pays 15 coins for every distinct crop you harvested
-  that season, so variety beats a monoculture.
+  that season, so variety beats a monoculture. The panel tracker lights up
+  each crop kind as you pick it, with the coins banked and the countdown.
 
 ## Controls
 
@@ -56,9 +67,9 @@ Hand-in (what the grader runs):
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-Screenshot scenes are deterministic: `game/?shot=garden`, `?shot=day1`,
-`?shot=harvest`, `?shot=autumn` stage the garden across days so growth shows
-between shots.
+Screenshot scenes are deterministic: `game/?shot=garden`, `?shot=harvest`,
+`?shot=autumn`, `?shot=winter` stage the garden across the four seasons so
+growth shows between shots.
 
 ## Layout
 

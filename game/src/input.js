@@ -3,7 +3,7 @@
 
 import { TOOLS } from './config.js';
 import { workPlot, refillCan } from './garden.js';
-import { buySeed, sellHarvest } from './economy.js';
+import { buySeed, buyUpgrade, sellHarvest } from './economy.js';
 import { advanceDay } from './calendar.js';
 import { UI, plotCenter } from './render.js';
 
@@ -35,6 +35,12 @@ export function handleClick(state, x, y) {
     if (hit(t, x, y)) {
       state.tool = t.id;
       state.message = `${TOOLS.find((k) => k.id === t.id).hint} — click a bed.`;
+      return;
+    }
+  }
+  for (const u of UI.upgrades) {
+    if (hit(u, x, y)) {
+      buyUpgrade(state, u.id);
       return;
     }
   }
