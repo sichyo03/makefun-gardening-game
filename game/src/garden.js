@@ -1,7 +1,7 @@
-// Sunpetal Garden — working the beds: till, plant, water, harvest, spray.
+// Sunpetal Garden — working the beds: till, plant, water, harvest, spray, fertilize.
 // One job: what a click on a plot does, with instant particles and floating text.
 
-import { CAN_CAPACITY } from './config.js';
+import { CAN_CAPACITY, FERT_COST } from './config.js';
 import { CROP_BY_ID, isRipe, stageOf } from './crops.js';
 import { emptyPlot } from './state.js';
 
@@ -124,6 +124,26 @@ export function workPlot(state, plot, cx, cy) {
     burst(state, cx, cy - 6, '#c9f27f', 10, 40);
     floatText(state, cx, cy - 22, 'Aphids gone!', '#c9f27f');
     state.message = 'Aphids cleared. The crop can grow again.';
+    return;
+  }
+
+  if (tool === 'fert') {
+    if (!plot.tilled) { state.message = 'Till the bed first — fertilizer needs soil.'; return; }
+    if (plot.fertilized) { state.message = 'This bed is already fertilized for tonight.'; return; }
+    if (plot.cropId && isRipe(CROP_BY_ID[plot.cropId], plot.growth)) {
+      state.message = 'Already ripe — fertilizer would be wasted. Pick it instead.';
+      return;
+    }
+    if (state.coins < FERT_COST) {
+      state.message = `Fertilizer costs ${FERT_COST} coins — sell some produce first.`;
+      return;
+    }
+    if (!spendEnergy(state)) return;
+    state.coins -= FERT_COST;
+    plot.fertilized = true;
+    burst(state, cx, cy - 6, '#e8d44d', 12, 45);
+    floatText(state, cx, cy - 24, 'Fertilized +1', '#ffe97a');
+    state.message = `Fertilized for ${FERT_COST} coins — this bed grows an extra step tonight.`;
     return;
   }
 }

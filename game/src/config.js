@@ -21,16 +21,18 @@ export const SEASONS = [
   { id: 'winter', name: 'Winter', sky: '#c3d9ee', skyLow: '#eef6fd', grass: '#dfe9e4', grassDark: '#c3d4cc', tree: '#8aa8a0', accent: '#7fb3e0' },
 ];
 
-// Tools the gardener can hold. Keys 1..5 also select them.
+// Tools the gardener can hold. Keys 1..6 also select them.
 export const TOOLS = [
   { id: 'hoe', name: 'Hoe', key: '1', hint: 'Till a bed' },
   { id: 'seed', name: 'Seeds', key: '2', hint: 'Plant the picked seed' },
   { id: 'can', name: 'Watering Can', key: '3', hint: 'Water a bed' },
   { id: 'hand', name: 'Harvest Hand', key: '4', hint: 'Pick ripe crops' },
   { id: 'spray', name: 'Pest Spray', key: '5', hint: 'Clear aphids' },
+  { id: 'fert', name: 'Fertilize', key: '6', hint: 'Fertilize a bed (+1 growth tonight, 4 coins)' },
 ];
 
 export const START_COINS = 40;
 export const ENERGY_PER_DAY = 12;
 export const CAN_CAPACITY = 6;
+export const FERT_COST = 4; // coins per fertilized bed; buys one extra growth step tonight
 export const SEASON_FESTIVAL_BONUS = 15; // coins per distinct crop harvested in a season

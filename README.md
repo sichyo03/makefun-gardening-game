@@ -30,6 +30,8 @@ watch it climb five visible growth stages — seed, sprout, young, mature, ripe.
 - **The season is a real choice** — a crop in its loved season grows a day
   faster and sells for +50%; unripe crops can wither when winter turns.
 - **Aphids** move in overnight and eat a crop's growth until you spray them.
+- **Fertilizer** (4 coins a bed) buys one extra growth step tonight — spend
+  coins to race a crop into its loved season, or save them for seeds.
 - **Energy and the can** — 12 actions a day, 6 waterings per can, refill at
   the well. Sleep to end the day cleanly and watch everything grow.
 - **The season festival** pays 15 coins for every distinct crop you harvested
@@ -38,7 +40,7 @@ watch it climb five visible growth stages — seed, sprout, young, mature, ripe.
 ## Controls
 
 - Mouse: click a tool, then click a bed. Click the well to refill the can.
-- Keys `1`–`5`: hoe, seeds, watering can, harvest hand, pest spray.
+- Keys `1`–`6`: hoe, seeds, watering can, harvest hand, pest spray, fertilizer.
 - `B`: buy a seed of the picked crop. `S`: sell the whole basket.
 - `N` or Space: sleep (end the day). Arrow keys walk the gardener.
 

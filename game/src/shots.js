@@ -31,13 +31,19 @@ function sceneDay1() {
   s.canWater = 4;
   s.tool = 'can';
   for (let i = 0; i < 12; i++) till(s, i, i < 6 ? 2 : 0);
+  // All six crop kinds in the ground on day 1 (10 of 12 tilled beds), so the
+  // shot reads as a planted start on six different schedules, not bare soil.
   plant(s, 0, 'radish', 0);
   plant(s, 1, 'radish', 0);
   plant(s, 2, 'lettuce', 0);
   plant(s, 3, 'lettuce', 0);
+  plant(s, 4, 'carrot', 0);
+  plant(s, 5, 'radish', 0);
   plant(s, 6, 'carrot', 0);
   plant(s, 7, 'tomato', 0);
-  s.seeds = { radish: 4, lettuce: 2, carrot: 2, tomato: 1, pumpkin: 1, moonberry: 1 };
+  plant(s, 8, 'pumpkin', 0);
+  plant(s, 9, 'moonberry', 0);
+  s.seeds = { radish: 3, lettuce: 2, carrot: 1, tomato: 1, pumpkin: 0, moonberry: 0 };
   s.gardener = { x: 210, y: 270, watering: true, facing: 1 };
   s.message = 'Spring Day 1 — first seeds planted and watered!';
   s.time = 2.2;
@@ -83,6 +89,8 @@ function sceneGarden() {
   plant(s, 21, 'radish', 1);
   plant(s, 22, 'pumpkin', 2);
   plant(s, 23, 'moonberry', 2);
+  // Gold specks: three beds fertilized for tonight's extra growth step.
+  for (const i of [6, 7, 8]) s.plots[i].fertilized = true;
   s.seeds = { radish: 3, lettuce: 2, carrot: 1, tomato: 2, pumpkin: 0, moonberry: 1 };
   s.harvest = { radish: 4, lettuce: 2 };
   s.totalHarvested = 9;
@@ -129,6 +137,8 @@ function sceneHarvest() {
   plant(s, 21, 'lettuce', 3);
   plant(s, 22, 'tomato', 5);
   plant(s, 23, 'carrot', 3);
+  // Pumpkins fed to race the season: fertilizer gold on three beds.
+  for (const i of [10, 11, 19]) s.plots[i].fertilized = true;
   s.seeds = { radish: 5, lettuce: 3, carrot: 4, tomato: 3, pumpkin: 2, moonberry: 1 };
   s.harvest = { tomato: 6, carrot: 5, radish: 3, lettuce: 2 };
   s.totalHarvested = 41;

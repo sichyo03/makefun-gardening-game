@@ -26,7 +26,9 @@ export function advanceDay(state) {
     if (plot.moisture > 0) {
       let gain = 1;
       if (crop.season === season.id) gain += 1; // loved crops race ahead in their season
-      if (plot.fertilized) gain += 1;
+      // Fertilizer buys one extra growth step, then it is spent: pay again
+      // tomorrow if the season window is worth racing.
+      if (plot.fertilized) { gain += 1; plot.fertilized = false; }
       if (plot.pests) gain = Math.max(0, gain - 1); // aphids eat the day's growth
       if (gain > 0 && !isRipe(crop, plot.growth)) {
         plot.growth += gain;
