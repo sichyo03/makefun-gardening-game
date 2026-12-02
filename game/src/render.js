@@ -988,11 +988,11 @@ function drawUpgrades(ctx, state, x, y) {
 // glance and filling in across the screenshot days.
 function drawFestival(ctx, state, x, y) {
   ctx.fillStyle = 'rgba(255,248,231,0.96)';
-  rr(ctx, x, y, 384, 56, 10);
+  rr(ctx, x, y, 384, 60, 10);
   ctx.fill();
   ctx.strokeStyle = '#d9b96a';
   ctx.lineWidth = 2;
-  rr(ctx, x, y, 384, 56, 10);
+  rr(ctx, x, y, 384, 60, 10);
   ctx.stroke();
   const distinct = Object.keys(state.harvestedThisSeason).length;
   const banked = distinct * SEASON_FESTIVAL_BONUS;
@@ -1002,7 +1002,7 @@ function drawFestival(ctx, state, x, y) {
   text(ctx, `+${banked}c banked`, x + 370, y + 14, 15, banked > 0 ? '#3f7a35' : '#a08b5a', 'right');
   CROPS.forEach((crop, i) => {
     const cx = x + 24 + i * 34;
-    const cy = y + 34;
+    const cy = y + 32;
     const got = !!state.harvestedThisSeason[crop.id];
     ctx.fillStyle = got ? '#ffe9a8' : '#e8e0c8';
     ctx.beginPath();
@@ -1027,8 +1027,8 @@ function drawFestival(ctx, state, x, y) {
       text(ctx, '✓', cx + 10, cy - 10, 9, '#ffffff', 'center');
     }
   });
-  text(ctx, `${SEASON_FESTIVAL_BONUS}c per kind`, x + 216, y + 34, 13, '#7a5c33');
-  text(ctx, `${distinct}/6 kinds harvested · Picked ${state.totalHarvested} · Earned ${state.totalEarned}c`, x + 14, y + 48, 11, '#7a6a4a', 'left', 'normal');
+  text(ctx, `${SEASON_FESTIVAL_BONUS}c per kind`, x + 216, y + 32, 13, '#7a5c33');
+  text(ctx, `${distinct}/6 kinds harvested · Picked ${state.totalHarvested} · Earned ${state.totalEarned}c`, x + 14, y + 52, 11, '#7a6a4a', 'left', 'normal');
 }
 
 function drawPanel(ctx, state) {
@@ -1043,8 +1043,8 @@ function drawPanel(ctx, state) {
   drawStats(ctx, state, x, 180);
   drawInventory(ctx, state, x, 212);
   drawTools(ctx, state, x, 470);
-  drawUpgrades(ctx, state, x, 588);
-  drawFestival(ctx, state, x, 660);
+  drawUpgrades(ctx, state, x, 584);
+  drawFestival(ctx, state, x, 656);
 }
 
 // ---------- effects, message bar, day summary ----------
